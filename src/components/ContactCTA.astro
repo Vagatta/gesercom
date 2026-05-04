@@ -1,0 +1,91 @@
+---
+---
+
+<section id="contacto" class="px-4 md:px-10 py-xxl bg-primary-container text-on-primary">
+  <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="flex flex-col gap-5">
+      <span class="font-label-caps text-white/60">CONTACTO</span>
+      <h2 class="font-h2 text-4xl md:text-5xl font-bold leading-tight">
+        ¿Hablamos? Te llamamos en menos de 1 hora
+      </h2>
+      <p class="text-inverse-primary text-lg leading-relaxed">
+        Déjanos tu teléfono y un gestor especialista resolverá tus dudas sobre facturas y contratos sin compromiso.
+      </p>
+
+      <ul class="flex flex-col gap-3 mt-2">
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">call</span>
+          <a href="tel:983218630" class="font-bold hover:underline">983 21 86 30</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">mail</span>
+          <a href="mailto:contacto@gesercom.es" class="font-bold hover:underline">contacto@gesercom.es</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">location_on</span>
+          <span>Plaza San Juan, Valladolid</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">schedule</span>
+          <span>Lunes a Viernes 9:00 – 18:00</span>
+        </li>
+      </ul>
+    </div>
+
+    <form
+      class="bg-surface-container-lowest text-on-surface rounded-3xl p-6 md:p-8 flex flex-col gap-4 shadow-2xl"
+      method="post"
+      action="#"
+    >
+      <h3 class="font-h3 text-xl font-bold">Solicita que te llamemos</h3>
+
+      <label class="flex flex-col gap-1 text-sm font-semibold">
+        Nombre
+        <input
+          type="text"
+          name="nombre"
+          required
+          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none"
+          placeholder="Tu nombre"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm font-semibold">
+        Teléfono
+        <input
+          type="tel"
+          name="telefono"
+          required
+          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none"
+          placeholder="600 123 456"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm font-semibold">
+        ¿Qué necesitas?
+        <select
+          name="consulta"
+          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none bg-white"
+        >
+          <option>Analizar mi factura de luz</option>
+          <option>Analizar mi factura de gas</option>
+          <option>Gestión de contrato</option>
+          <option>Cambio de comercializadora</option>
+          <option>Otro</option>
+        </select>
+      </label>
+
+      <label class="flex items-start gap-2 text-xs text-on-surface-variant">
+        <input type="checkbox" required class="mt-1 rounded border-outline-variant" />
+        <span>Acepto la <a href="/politica-privacidad" class="underline">política de privacidad</a>.</span>
+      </label>
+
+      <button
+        type="submit"
+        class="h-12 rounded-full bg-secondary-container text-on-secondary-container font-bold uppercase tracking-wide hover:bg-secondary hover:text-white transition-colors"
+      >
+        Solicitar llamada
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Contacto | Gesercom — Gestión energética en Valladolid"
+  description="Contacta con Gesercom en Valladolid. Llámanos al 983 21 86 30 o escríbenos. Gestión de contratos de luz y gas, análisis de facturas y más."
+>
+  <Header />
+  <main>
+    <div class="px-4 md:px-10 py-14 bg-surface-container-low">
+      <div class="max-w-[1200px] mx-auto text-center">
+        <span class="font-label-caps text-secondary-container">ESTAMOS AQUÍ PARA AYUDARTE</span>
+        <h1 class="font-h1 text-4xl md:text-5xl font-black text-on-surface mt-3 mb-4">
+          Contacta con nosotros
+        </h1>
+        <p class="text-body-lg text-on-surface-variant max-w-[560px] mx-auto">
+          Llámanos, escríbenos por WhatsApp o déjanos tu teléfono y te llamamos nosotros.
+        </p>
+      </div>
+    </div>
+    <ContactCTA />
+  </main>
+  <Footer />
+</Layout>

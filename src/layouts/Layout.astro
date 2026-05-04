@@ -1,0 +1,158 @@
+---
+import FloatingButtons from '../components/FloatingButtons.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Gesercom | Gestión de contratos de gas y electricidad en Valladolid',
+  description = 'Analiza tu factura de gas o luz gratis y ahorra. Gestión de contratos de energía en Valladolid. Expertos en calderas y electricidad. Respuesta en 24h.',
+  ogImage = 'https://www.gesercom.es/og-image.jpg',
+} = Astro.props;
+
+const siteUrl = 'https://www.gesercom.es';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const schemaLocalBusiness = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
+  name: 'Gesercom',
+  description: 'Gestión de contratos de gas y electricidad, análisis de facturas y asesoría energética en Valladolid.',
+  url: siteUrl,
+  telephone: '+34983218630',
+  email: 'contacto@gesercom.es',
+  priceRange: '€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Plaza San Juan',
+    addressLocality: 'Valladolid',
+    postalCode: '47001',
+    addressRegion: 'Castilla y León',
+    addressCountry: 'ES',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 41.6523,
+    longitude: -4.7245,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Valladolid' },
+    { '@type': 'AdministrativeArea', name: 'Castilla y León' },
+  ],
+  knowsAbout: ['gestión contratos gas', 'gestión contratos electricidad', 'análisis facturas energía', 'calderas gas', 'ahorro energético'],
+  sameAs: [
+    'https://www.gesergas.es',
+  ],
+};
+
+const schemaWebSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Gesercom',
+  url: siteUrl,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteUrl}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="gestión contratos gas Valladolid, gestión contratos electricidad, analizar factura luz, analizar factura gas, ahorro energético, calderas gas Valladolid, asesoría energética" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1e2a38" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gesercom" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gesercom — Gestión de contratos de gas y electricidad en Valladolid" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Gesercom — Gestión de contratos de gas y electricidad en Valladolid" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaLocalBusiness)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaWebSite)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('fonts-loading');
+      if ('fonts' in document) {
+        document.fonts.load('400 24px "Material Symbols Outlined"').then(() => {
+          document.documentElement.classList.remove('fonts-loading');
+        });
+      } else {
+        document.documentElement.classList.remove('fonts-loading');
+      }
+    </script>
+  </head>
+  <body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+    <slot />
+    <FloatingButtons />
+    <CookieBanner />
+    <style is:global>
+      html {
+        scroll-behavior: smooth;
+      }
+      .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        font-style: normal;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      html.fonts-loading .material-symbols-outlined {
+        visibility: hidden;
+      }
+      body {
+        font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+    </style>
+  </body>
+</html>

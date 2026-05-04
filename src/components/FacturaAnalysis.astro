@@ -1,0 +1,172 @@
+---
+---
+
+<section id="analiza-factura" class="px-4 md:px-10 py-xxl bg-surface-container-low">
+  <div class="max-w-[1100px] mx-auto">
+    <div class="text-center mb-xl">
+      <span class="font-label-caps text-secondary-container">AHORRO GARANTIZADO</span>
+      <h2 class="font-h2 text-h2 text-on-surface mt-2 mb-3">
+        Analiza tu factura de gas o electricidad gratis
+      </h2>
+      <p class="text-body-lg text-on-surface-variant max-w-[600px] mx-auto">
+        Súbenos tu última factura de caldera, gas natural o luz y te decimos exactamente cuánto puedes ahorrar cambiando de tarifa o comercializadora. Sin compromiso.
+      </p>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/40 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+
+      <!-- Columna izquierda: beneficios -->
+      <div class="bg-primary-container text-on-primary p-8 md:p-10 flex flex-col gap-6 justify-center">
+        <h3 class="font-h2 text-2xl font-bold leading-snug">¿Qué incluye el análisis?</h3>
+        <ul class="flex flex-col gap-4 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold flex-shrink-0">1</span>
+            <span>Revisamos tu tarifa actual y la comparamos con las mejores opciones del mercado.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold flex-shrink-0">2</span>
+            <span>Detectamos consumos anómalos que pueden indicar ineficiencias o errores de facturación.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold flex-shrink-0">3</span>
+            <span>Te llamamos con un informe claro y recomendaciones sin letra pequeña.</span>
+          </li>
+        </ul>
+
+        <!-- Acceso rápido WhatsApp -->
+        <div class="border-t border-white/20 pt-5 mt-2">
+          <p class="text-sm font-semibold mb-3">¿Prefieres enviarla por WhatsApp?</p>
+          <a
+            href="https://wa.me/34983218630?text=Hola%2C%20quiero%20enviaros%20mi%20factura%20para%20an%C3%A1lisis"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full h-10 px-5 bg-[#25d366] text-white text-sm font-bold hover:bg-[#1ebe5d] transition-colors"
+          >
+            <svg viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+              <path d="M16 .395C7.163.395 0 7.557 0 16.396c0 2.812.733 5.547 2.124 7.957L0 32l7.875-2.066a15.94 15.94 0 0 0 8.125 2.225h.001c8.836 0 15.999-7.163 15.999-16C32 7.557 24.836.395 16 .395zm7.243 20.74c-.396-.198-2.34-1.155-2.703-1.286-.363-.132-.627-.198-.89.198-.264.396-1.024 1.286-1.255 1.55-.231.265-.462.297-.858.099-.396-.198-1.671-.616-3.184-1.964-1.176-1.05-1.97-2.347-2.2-2.743-.231-.396-.025-.61.173-.808.178-.177.396-.462.594-.694.198-.231.264-.396.396-.66.132-.265.066-.495-.033-.694-.099-.198-.89-2.146-1.219-2.94-.321-.77-.647-.665-.89-.677a16.16 16.16 0 0 0-.759-.014c-.264 0-.694.099-1.057.495-.363.396-1.387 1.353-1.387 3.302 0 1.948 1.42 3.83 1.617 4.094.198.264 2.794 4.27 6.77 5.985.945.408 1.683.652 2.258.834.949.302 1.812.26 2.494.158.761-.114 2.34-.957 2.671-1.881.33-.924.33-1.716.231-1.881-.099-.165-.363-.264-.759-.462z"/>
+            </svg>
+            Enviar por WhatsApp
+          </a>
+        </div>
+
+        <p class="text-xs text-on-primary/60">Tu factura se trata de forma confidencial y solo se usa para el análisis.</p>
+      </div>
+
+      <!-- Columna derecha: formulario -->
+      <div class="p-8 md:p-10">
+        <form
+          id="factura-form"
+          class="flex flex-col gap-5"
+          enctype="multipart/form-data"
+          method="post"
+          action="#"
+          novalidate
+        >
+          <label class="flex flex-col gap-1 text-sm font-semibold text-on-surface">
+            Nombre *
+            <input
+              type="text"
+              name="nombre"
+              required
+              placeholder="Tu nombre y apellidos"
+              class="h-12 px-4 rounded-xl border border-outline-variant bg-surface-container focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition"
+            />
+          </label>
+
+          <label class="flex flex-col gap-1 text-sm font-semibold text-on-surface">
+            Teléfono *
+            <input
+              type="tel"
+              name="telefono"
+              required
+              placeholder="600 123 456"
+              pattern="[0-9\s\+\-]{9,15}"
+              class="h-12 px-4 rounded-xl border border-outline-variant bg-surface-container focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none transition"
+            />
+          </label>
+
+          <label class="flex flex-col gap-2 text-sm font-semibold text-on-surface">
+            Factura (PDF, JPG o PNG) *
+            <div
+              id="drop-zone"
+              class="relative flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container hover:border-primary-container hover:bg-primary-fixed/30 transition-colors cursor-pointer px-6 py-8 text-center"
+            >
+              <span class="material-symbols-outlined text-[36px] text-on-surface-variant">upload_file</span>
+              <span class="text-sm text-on-surface-variant">
+                Arrastra aquí tu factura o <span class="text-primary-container font-bold underline">selecciona archivo</span>
+              </span>
+              <span class="text-xs text-on-surface-variant/60">PDF, JPG o PNG · Máx. 10 MB</span>
+              <input
+                type="file"
+                name="factura"
+                id="factura-input"
+                required
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="absolute inset-0 opacity-0 cursor-pointer"
+              />
+            </div>
+            <p id="file-name" class="text-xs text-primary-container font-medium hidden"></p>
+          </label>
+
+          <label class="flex items-start gap-2 text-xs text-on-surface-variant">
+            <input type="checkbox" required class="mt-0.5 rounded border-outline-variant" />
+            <span>Acepto la <a href="/politica-privacidad" class="underline">política de privacidad</a> y el tratamiento de mis datos para recibir el análisis.</span>
+          </label>
+
+          <button
+            type="submit"
+            class="h-12 rounded-full bg-primary-container text-on-primary font-bold text-sm uppercase tracking-wide hover:bg-primary transition-colors"
+          >
+            Enviar factura para análisis gratuito
+          </button>
+
+          <p id="form-success" class="hidden text-sm text-center font-semibold text-primary-container bg-primary-fixed/40 rounded-xl px-4 py-3">
+            ¡Recibido! Te llamamos en menos de 24 h con tu análisis.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const input = document.getElementById('factura-input') as HTMLInputElement | null;
+  const label = document.getElementById('file-name');
+  const dropZone = document.getElementById('drop-zone');
+
+  input?.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (file && label) {
+      label.textContent = `Archivo seleccionado: ${file.name}`;
+      label.classList.remove('hidden');
+    }
+  });
+
+  dropZone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('border-primary-container', 'bg-primary-fixed/30');
+  });
+  dropZone?.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-primary-container', 'bg-primary-fixed/30');
+  });
+  dropZone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-primary-container', 'bg-primary-fixed/30');
+    const file = e.dataTransfer?.files[0];
+    if (file && input && label) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      label.textContent = `Archivo seleccionado: ${file.name}`;
+      label.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('factura-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const success = document.getElementById('form-success');
+    const btn = (e.currentTarget as HTMLFormElement).querySelector('button[type="submit"]');
+    btn?.setAttribute('disabled', 'true');
+    success?.classList.remove('hidden');
+  });
+</script>

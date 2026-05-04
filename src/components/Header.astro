@@ -1,0 +1,119 @@
+---
+const gestionContratosUrl = 'https://gestion-contratos-gesergas.onrender.com';
+---
+
+<header class="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-outline-variant/40">
+  <div class="max-w-[1200px] mx-auto flex items-center justify-between px-6 lg:px-10 py-4">
+    <a href="/" class="flex items-center gap-3 text-primary-container">
+      <div class="size-7">
+        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+        </svg>
+      </div>
+      <span class="font-h2 text-lg font-bold tracking-tight">Gesercom</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-7">
+      <a href="/#analiza-factura" class="text-sm font-semibold text-on-surface hover:text-secondary-container transition-colors">
+        Analizar factura
+      </a>
+      <a href="/#como-funciona" class="text-sm font-semibold text-on-surface hover:text-secondary-container transition-colors">
+        Cómo funciona
+      </a>
+      <a href="/contacto" class="text-sm font-semibold text-on-surface hover:text-secondary-container transition-colors">
+        Contacto
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="tel:983218630"
+        class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-on-surface hover:text-secondary-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]">call</span>
+        983 21 86 30
+      </a>
+      <a
+        href="/#analiza-factura"
+        class="inline-flex items-center justify-center rounded-full h-10 px-5 bg-primary-container text-on-primary text-sm font-bold tracking-wide hover:bg-primary transition-colors"
+      >
+        Analizar mi factura
+      </a>
+      <!-- Acceso gestión contratos: discreto, extremo derecho -->
+      <a
+        href={gestionContratosUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Acceso gestión de contratos"
+        title="Gestión de contratos"
+        class="hidden lg:flex items-center justify-center w-9 h-9 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]">folder_open</span>
+      </a>
+      <button
+        id="menu-toggle"
+        class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-on-surface hover:bg-surface-container transition-colors"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span class="material-symbols-outlined text-[24px]" id="menu-icon">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden border-t border-outline-variant/40 bg-background/95 backdrop-blur-md"
+  >
+    <nav class="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-1">
+      <a href="/#analiza-factura" class="text-sm font-semibold text-on-surface hover:text-secondary-container hover:bg-surface-container rounded-lg px-3 py-2.5 transition-colors">
+        Analizar factura
+      </a>
+      <a href="/#como-funciona" class="text-sm font-semibold text-on-surface hover:text-secondary-container hover:bg-surface-container rounded-lg px-3 py-2.5 transition-colors">
+        Cómo funciona
+      </a>
+      <a href="/contacto" class="text-sm font-semibold text-on-surface hover:text-secondary-container hover:bg-surface-container rounded-lg px-3 py-2.5 transition-colors">
+        Contacto
+      </a>
+      <a
+        href={gestionContratosUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg px-3 py-2.5 transition-colors"
+      >
+        <span class="material-symbols-outlined text-[18px]">folder_open</span>
+        Gestión de contratos
+      </a>
+      <div class="border-t border-outline-variant/40 mt-2 pt-3">
+        <a
+          href="tel:983218630"
+          class="inline-flex items-center gap-2 text-sm font-bold text-on-surface hover:text-secondary-container px-3 py-2"
+        >
+          <span class="material-symbols-outlined text-[20px]">call</span>
+          983 21 86 30
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const icon = document.getElementById('menu-icon');
+
+  toggle?.addEventListener('click', () => {
+    const open = !menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden', open);
+    if (icon) icon.textContent = open ? 'menu' : 'close';
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+
+  document.querySelectorAll('#mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      if (icon) icon.textContent = 'menu';
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
