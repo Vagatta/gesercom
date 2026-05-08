@@ -1,15 +1,22 @@
 ---
 ---
 
-<section id="contacto" class="px-4 md:px-10 py-xxl bg-primary-container text-on-primary">
-  <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<section id="contacto" class="relative px-4 md:px-10 py-xxl text-white overflow-hidden" style="background: linear-gradient(135deg, #1A0F2E 0%, #4C1D95 50%, #831843 100%);">
+  <div class="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-accent-violet/30 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-32 right-0 w-[520px] h-[520px] rounded-full bg-accent-pink/30 blur-3xl"></div>
+  <div class="pointer-events-none absolute top-40 right-1/3 w-[300px] h-[300px] rounded-full bg-accent-cyan/30 blur-3xl"></div>
+  <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
     <div class="flex flex-col gap-5">
-      <span class="font-label-caps text-white/60">CONTACTO</span>
-      <h2 class="font-h2 text-4xl md:text-5xl font-bold leading-tight">
-        ¿Hablamos? Te llamamos en menos de 1 hora
+      <span class="glass-soft inline-flex self-start items-center gap-2 font-label-caps text-white px-3 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-[14px]">call</span>
+        CONTACTO
+      </span>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.0] tracking-[-0.03em]">
+        ¿Hablamos? Te llamamos
+        <span class="text-accent-cyan">en 1h</span>
       </h2>
-      <p class="text-inverse-primary text-lg leading-relaxed">
-        Déjanos tu teléfono y un gestor especialista resolverá tus dudas sobre facturas y contratos sin compromiso.
+      <p class="text-white/80 text-lg leading-relaxed max-w-[480px]">
+        Déjanos tu teléfono y te resolvemos las dudas sobre tu factura. Sin compromiso, sin scripts.
       </p>
 
       <ul class="flex flex-col gap-3 mt-2">
@@ -33,11 +40,11 @@
     </div>
 
     <form
-      class="bg-surface-container-lowest text-on-surface rounded-3xl p-6 md:p-8 flex flex-col gap-4 shadow-2xl"
+      class="glass-strong text-on-surface rounded-[28px] p-6 md:p-8 flex flex-col gap-4"
       method="post"
       action="#"
     >
-      <h3 class="font-h3 text-xl font-bold">Solicita que te llamemos</h3>
+      <h3 class="font-display text-2xl font-extrabold tracking-tight">Solicita que te llamemos</h3>
 
       <label class="flex flex-col gap-1 text-sm font-semibold">
         Nombre
@@ -45,7 +52,7 @@
           type="text"
           name="nombre"
           required
-          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none"
+          class="h-12 px-4 rounded-2xl border border-white/60 bg-white/60 backdrop-blur focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/20 outline-none transition"
           placeholder="Tu nombre"
         />
       </label>
@@ -56,7 +63,7 @@
           type="tel"
           name="telefono"
           required
-          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none"
+          class="h-12 px-4 rounded-2xl border border-white/60 bg-white/60 backdrop-blur focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/20 outline-none transition"
           placeholder="600 123 456"
         />
       </label>
@@ -65,7 +72,7 @@
         ¿Qué necesitas?
         <select
           name="consulta"
-          class="h-12 px-4 rounded-xl border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 outline-none bg-white"
+          class="h-12 px-4 rounded-2xl border border-white/60 bg-white/60 backdrop-blur focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/20 outline-none transition"
         >
           <option>Analizar mi factura de luz</option>
           <option>Analizar mi factura de gas</option>
@@ -82,9 +89,11 @@
 
       <button
         type="submit"
-        class="h-12 rounded-full bg-secondary-container text-on-secondary-container font-bold uppercase tracking-wide hover:bg-secondary hover:text-white transition-colors"
+        class="group h-14 rounded-full text-white font-bold text-base transition-all shadow-pop hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
+        style="background: linear-gradient(135deg, #6D28D9 0%, #EC4899 60%, #F59E0B 100%);"
       >
         Solicitar llamada
+        <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
       </button>
     </form>
   </div>

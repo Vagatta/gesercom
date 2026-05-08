@@ -1,50 +1,60 @@
 ---
 const steps = [
   {
-    number: '1',
+    number: '01',
     icon: 'upload_file',
     title: 'Sube tu factura',
-    text: 'Arrastra o selecciona tu última factura de luz o gas. PDF, JPG o PNG. En segundos.',
+    text: 'Arrástrala o selecciónala. PDF, JPG o PNG. Te lleva 30 segundos.',
+    glass: 'glass-tint-pink',
+    iconGradient: 'linear-gradient(135deg, #EC4899, #A78BFA)',
+    rotate: '-rotate-1',
   },
   {
-    number: '2',
+    number: '02',
     icon: 'manage_search',
     title: 'La analizamos',
-    text: 'Nuestro equipo revisa tu tarifa, consumo y contrato actual para detectar posibles ahorros.',
+    text: 'Revisamos tarifa, consumo y letra pequeña para detectar dónde estás pagando de más.',
+    glass: 'glass-tint-cyan',
+    iconGradient: 'linear-gradient(135deg, #6D28D9, #22D3EE)',
+    rotate: 'rotate-1',
   },
   {
-    number: '3',
+    number: '03',
     icon: 'savings',
-    title: 'Te llamamos con el resultado',
-    text: 'Te contactamos en menos de 24h con un informe claro y, si procede, una propuesta de mejora.',
+    title: 'Te llamamos',
+    text: 'En menos de 24h te explicamos cuánto puedes ahorrar. Tú decides. Cero presión.',
+    glass: 'glass-tint-lime',
+    iconGradient: 'linear-gradient(135deg, #BEF264, #22D3EE)',
+    rotate: '-rotate-1',
   },
 ];
 ---
 
 <section id="como-funciona" class="px-4 md:px-10 py-xxl">
   <div class="max-w-[1200px] mx-auto">
-    <div class="text-center mb-xl">
-      <span class="font-label-caps text-secondary-container">ASÍ DE FÁCIL</span>
-      <h2 class="font-h2 text-h2 text-on-surface mt-2 mb-3">Cómo analizamos tu factura de gas o luz</h2>
-      <p class="text-body-lg text-on-surface-variant max-w-[560px] mx-auto">
-        Tres pasos para saber cuánto puedes ahorrar en tu contrato de caldera, gas o electricidad en Valladolid.
+    <div class="text-center mb-12 max-w-[720px] mx-auto">
+      <span class="glass inline-block font-label-caps text-on-surface px-3 py-1.5 rounded-full">CÓMO FUNCIONA</span>
+      <h2 class="font-display text-on-background text-4xl md:text-5xl font-extrabold tracking-tight mt-4 mb-3">
+        Tres pasos. Sin enrollarnos.
+      </h2>
+      <p class="text-body-lg text-on-surface-variant">
+        Lo hacemos fácil de verdad. Tú nos mandas la factura, nosotros hacemos el trabajo aburrido.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-      <div class="hidden md:block absolute top-10 left-[calc(16.66%+1rem)] right-[calc(16.66%+1rem)] h-px border-t-2 border-dashed border-outline-variant/60"></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {steps.map((s) => (
-        <div class="flex flex-col items-center text-center gap-4">
-          <div class="relative">
-            <div class="w-20 h-20 rounded-full bg-primary-fixed flex items-center justify-center text-primary-container shadow-md">
-              <span class="material-symbols-outlined text-[36px]">{s.icon}</span>
-            </div>
-            <span class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container text-xs font-black flex items-center justify-center shadow">
+        <div class={`group relative ${s.glass} rounded-3xl p-7 flex flex-col gap-5 shadow-glass hover:shadow-glass-lg hover:-translate-y-1 transition-all`}>
+          <div class="flex items-center justify-between">
+            <span class={`glass-strong inline-flex items-center justify-center h-10 px-4 rounded-full text-on-surface font-display font-extrabold text-sm tracking-wide ${s.rotate}`}>
               {s.number}
             </span>
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-soft" style={`background: ${s.iconGradient};`}>
+              <span class="material-symbols-outlined text-[28px]">{s.icon}</span>
+            </div>
           </div>
-          <h3 class="font-h3 text-lg font-bold text-on-surface">{s.title}</h3>
-          <p class="text-on-surface-variant text-sm leading-relaxed max-w-[260px]">{s.text}</p>
+          <h3 class="font-display text-2xl font-extrabold text-on-background tracking-tight">{s.title}</h3>
+          <p class="text-on-surface text-[15px] leading-relaxed">{s.text}</p>
         </div>
       ))}
     </div>

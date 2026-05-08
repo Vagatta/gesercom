@@ -78,7 +78,7 @@ const schemaWebSite = {
     <meta name="description" content={description} />
     <meta name="keywords" content="gestión contratos gas Valladolid, gestión contratos electricidad, analizar factura luz, analizar factura gas, ahorro energético, calderas gas Valladolid, asesoría energética" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#1e2a38" />
+    <meta name="theme-color" content="#6D28D9" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
@@ -110,7 +110,7 @@ const schemaWebSite = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
     <link
       rel="stylesheet"
@@ -127,13 +127,25 @@ const schemaWebSite = {
       }
     </script>
   </head>
-  <body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+  <body class="relative bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+    <!-- Aurora background -->
+    <div aria-hidden="true" class="aurora-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+      <div class="aurora-grain"></div>
+    </div>
+
     <slot />
     <FloatingButtons />
     <CookieBanner />
     <style is:global>
       html {
         scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
       }
       .material-symbols-outlined {
         font-family: 'Material Symbols Outlined';
@@ -150,8 +162,99 @@ const schemaWebSite = {
       html.fonts-loading .material-symbols-outlined {
         visibility: hidden;
       }
-      body {
-        font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* ===== Aurora fondo global ===== */
+      .aurora-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+          radial-gradient(1200px 800px at 100% 0%, #FCE7F3 0%, transparent 60%),
+          radial-gradient(900px 700px at 0% 30%, #DDD6FE 0%, transparent 60%),
+          radial-gradient(800px 800px at 50% 100%, #CFFAFE 0%, transparent 60%),
+          linear-gradient(180deg, #F4F0FF 0%, #FFF6FB 100%);
+      }
+      .aurora-bg .blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(80px);
+        opacity: 0.7;
+        will-change: transform;
+        animation: float 18s ease-in-out infinite;
+      }
+      .blob-1 { top: -10%; left: -10%; width: 520px; height: 520px; background: #C4B5FD; animation-delay: 0s; }
+      .blob-2 { top: 10%; right: -10%; width: 560px; height: 560px; background: #F9A8D4; animation-delay: -4s; }
+      .blob-3 { bottom: -15%; left: 20%; width: 600px; height: 600px; background: #67E8F9; animation-delay: -8s; opacity: 0.55; }
+      .blob-4 { top: 50%; left: 55%; width: 420px; height: 420px; background: #BEF264; animation-delay: -12s; opacity: 0.45; }
+      .aurora-grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        opacity: 0.06;
+        mix-blend-mode: multiply;
+      }
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(40px, -30px) scale(1.05); }
+        66% { transform: translate(-30px, 30px) scale(0.95); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .aurora-bg .blob { animation: none; }
+      }
+
+      /* ===== Glassmorphism utilities ===== */
+      .glass {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 8px 32px 0 rgba(31, 18, 70, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.55);
+      }
+      .glass-strong {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(28px) saturate(200%);
+        -webkit-backdrop-filter: blur(28px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 24px 60px -20px rgba(31, 18, 70, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+      }
+      .glass-soft {
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
+      .glass-dark {
+        background: rgba(26, 15, 46, 0.55);
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 32px 0 rgba(0,0,0,0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+      }
+      .glass-tint-pink {
+        background: linear-gradient(135deg, rgba(244,114,182,0.35), rgba(167,139,250,0.25));
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255,255,255,0.5);
+      }
+      .glass-tint-cyan {
+        background: linear-gradient(135deg, rgba(103,232,249,0.4), rgba(167,139,250,0.25));
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255,255,255,0.5);
+      }
+      .glass-tint-lime {
+        background: linear-gradient(135deg, rgba(190,242,100,0.45), rgba(103,232,249,0.25));
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255,255,255,0.5);
+      }
+      .text-gradient {
+        background: linear-gradient(90deg, #6D28D9 0%, #DB2777 50%, #06B6D4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
     </style>
   </body>

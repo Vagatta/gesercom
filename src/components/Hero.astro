@@ -1,61 +1,86 @@
 ---
 ---
 
-<section class="px-4 md:px-10 pt-6 pb-10">
-  <div class="max-w-[1200px] mx-auto">
-    <div
-      class="relative flex min-h-[600px] flex-col items-center justify-center gap-8 px-6 py-20 md:px-12 md:rounded-[32px] overflow-hidden text-center"
-    >
-      <div class="absolute inset-0 -z-10 bg-primary-container"></div>
-      <div class="absolute inset-0 -z-[5] bg-gradient-to-br from-primary/80 via-primary/60 to-primary-container/90"></div>
+<section class="relative px-4 md:px-10 pt-12 pb-16 overflow-hidden">
+  <div class="max-w-[1200px] mx-auto relative">
+    <div class="relative flex flex-col items-center text-center gap-7 pt-10 pb-6 md:py-16">
 
-      <div class="flex flex-col gap-4 max-w-[820px] relative">
-        <div class="inline-flex self-center items-center gap-2 rounded-2xl bg-white/10 px-5 py-2.5">
-          <span class="material-symbols-outlined text-white text-[18px]">verified</span>
-          <span class="text-white/90 text-xs font-semibold tracking-wide">Gestión energética profesional en Valladolid</span>
-        </div>
-        <h1 class="font-h1 text-white text-4xl md:text-6xl font-black leading-[1.05] tracking-[-0.025em]">
-          Ahorra en tu factura de <span class="text-secondary-container">gas y electricidad</span> en Valladolid
-        </h1>
-        <p class="text-white/85 text-lg md:text-xl leading-relaxed max-w-[640px] mx-auto">
-          Analizamos tu contrato de caldera, gas y luz. Te decimos cuánto puedes ahorrar
-          y gestionamos el cambio por ti. Sin complicaciones, sin letra pequeña.
-        </p>
+      <!-- Tag superior glass -->
+      <div class="glass inline-flex items-center gap-2 rounded-full px-4 py-2">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+        </span>
+        <span class="text-on-surface text-xs font-bold tracking-wide">Análisis gratis · Valladolid</span>
       </div>
 
-      <div class="flex flex-wrap gap-3 justify-center relative">
+      <!-- Sticker rotado glass -->
+      <div class="hidden md:flex absolute top-10 right-0 lg:right-6 -rotate-[8deg] select-none">
+        <div class="glass-tint-lime px-5 py-3 rounded-2xl shadow-glass-lg">
+          <div class="font-display text-lg font-extrabold leading-none text-on-background">Hasta -40%</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider mt-1 text-on-surface-variant">en tu factura</div>
+        </div>
+      </div>
+
+      <!-- Sticker izquierda glass -->
+      <div class="hidden md:flex absolute top-32 left-0 lg:left-2 rotate-[6deg] select-none">
+        <div class="glass-tint-pink px-4 py-3 rounded-2xl shadow-glass">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-on-secondary-fixed-variant">⚡ Sin compromiso</div>
+        </div>
+      </div>
+
+      <!-- Titular -->
+      <h1 class="font-display text-on-background text-5xl md:text-7xl lg:text-[88px] font-extrabold leading-[0.95] tracking-[-0.04em] max-w-[980px]">
+        Tu factura de luz y gas,
+        <span class="text-gradient">sin sustos</span>
+        <span class="block text-on-surface-variant font-medium text-2xl md:text-3xl mt-5 tracking-tight">
+          La revisamos gratis y te decimos cuánto puedes ahorrar
+        </span>
+      </h1>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-3 justify-center mt-2">
         <a
           href="#analiza-factura"
-          class="inline-flex items-center gap-2 justify-center rounded-full h-12 px-7 bg-secondary-container text-on-secondary-container font-bold text-sm md:text-base hover:bg-secondary hover:text-white transition-colors shadow-lg"
+          class="group inline-flex items-center gap-2 justify-center rounded-full h-14 px-8 text-white font-bold text-base transition-all shadow-pop hover:-translate-y-0.5"
+          style="background: linear-gradient(135deg, #6D28D9 0%, #EC4899 60%, #F59E0B 100%);"
         >
-          <span class="material-symbols-outlined text-[20px]">upload_file</span>
-          Subir mi factura gratis
+          <span class="material-symbols-outlined text-[22px]">upload_file</span>
+          Subir mi factura
+          <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
         </a>
         <a
           href="https://wa.me/34983218630?text=Hola%2C%20quiero%20consultar%20sobre%20mi%20contrato%20de%20energ%C3%ADa"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 justify-center rounded-full h-12 px-7 bg-white/10 backdrop-blur-md text-white border border-white/30 font-bold text-sm md:text-base hover:bg-white/20 transition-colors"
+          class="glass inline-flex items-center gap-2 justify-center rounded-full h-14 px-8 text-on-background font-bold text-base transition-all hover:-translate-y-0.5"
         >
-          <svg viewBox="0 0 32 32" fill="currentColor" class="w-5 h-5" aria-hidden="true">
-            <path d="M16 .395C7.163.395 0 7.557 0 16.396c0 2.812.733 5.547 2.124 7.957L0 32l7.875-2.066a15.94 15.94 0 0 0 8.125 2.225h.001c8.836 0 15.999-7.163 15.999-16C32 7.557 24.836.395 16 .395zm0 29.235a13.21 13.21 0 0 1-6.732-1.84l-.482-.286-4.674 1.226 1.247-4.555-.314-.469A13.197 13.197 0 0 1 2.802 16.4C2.802 9.106 8.706 3.2 16 3.2s13.2 5.906 13.2 13.196c0 7.295-5.905 13.234-13.2 13.234zm7.243-9.9c-.396-.198-2.34-1.155-2.703-1.286-.363-.132-.627-.198-.89.198-.264.396-1.024 1.286-1.255 1.55-.231.265-.462.297-.858.099-.396-.198-1.671-.616-3.184-1.964-1.176-1.05-1.97-2.347-2.2-2.743-.231-.396-.025-.61.173-.808.178-.177.396-.462.594-.694.198-.231.264-.396.396-.66.132-.265.066-.495-.033-.694-.099-.198-.89-2.146-1.219-2.94-.321-.77-.647-.665-.89-.677a16.16 16.16 0 0 0-.759-.014c-.264 0-.694.099-1.057.495-.363.396-1.387 1.353-1.387 3.302 0 1.948 1.42 3.83 1.617 4.094.198.264 2.794 4.27 6.77 5.985.945.408 1.683.652 2.258.834.949.302 1.812.26 2.494.158.761-.114 2.34-.957 2.671-1.881.33-.924.33-1.716.231-1.881-.099-.165-.363-.264-.759-.462z"/>
+          <svg viewBox="0 0 32 32" fill="#25d366" class="w-5 h-5" aria-hidden="true">
+            <path d="M16 .395C7.163.395 0 7.557 0 16.396c0 2.812.733 5.547 2.124 7.957L0 32l7.875-2.066a15.94 15.94 0 0 0 8.125 2.225h.001c8.836 0 15.999-7.163 15.999-16C32 7.557 24.836.395 16 .395zm7.243 20.74c-.396-.198-2.34-1.155-2.703-1.286-.363-.132-.627-.198-.89.198-.264.396-1.024 1.286-1.255 1.55-.231.265-.462.297-.858.099-.396-.198-1.671-.616-3.184-1.964-1.176-1.05-1.97-2.347-2.2-2.743-.231-.396-.025-.61.173-.808.178-.177.396-.462.594-.694.198-.231.264-.396.396-.66.132-.265.066-.495-.033-.694-.099-.198-.89-2.146-1.219-2.94-.321-.77-.647-.665-.89-.677a16.16 16.16 0 0 0-.759-.014c-.264 0-.694.099-1.057.495-.363.396-1.387 1.353-1.387 3.302 0 1.948 1.42 3.83 1.617 4.094.198.264 2.794 4.27 6.77 5.985.945.408 1.683.652 2.258.834.949.302 1.812.26 2.494.158.761-.114 2.34-.957 2.671-1.881.33-.924.33-1.716.231-1.881-.099-.165-.363-.264-.759-.462z"/>
           </svg>
-          Consultar por WhatsApp
+          Hablar por WhatsApp
         </a>
       </div>
 
-      <div class="flex flex-wrap gap-x-8 gap-y-3 justify-center text-white/90 text-sm font-semibold relative">
-        <span class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">check_circle</span>
-          Análisis gratuito sin compromiso
+      <!-- Trust bar glass -->
+      <div class="mt-6 flex flex-wrap gap-3 justify-center">
+        <span class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-on-surface">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #BEF264, #67E8F9);">
+            <span class="material-symbols-outlined text-[14px] text-on-background">bolt</span>
+          </span>
+          Sin compromiso
         </span>
-        <span class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">check_circle</span>
-          Respuesta en menos de 24h
+        <span class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-on-surface">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #FDBA74, #F472B6);">
+            <span class="material-symbols-outlined text-[14px] text-on-background">schedule</span>
+          </span>
+          Respuesta en 24h
         </span>
-        <span class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">check_circle</span>
-          Gestión completa de tu contrato
+        <span class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-on-surface">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #A78BFA, #67E8F9);">
+            <span class="material-symbols-outlined text-[14px] text-on-background">handshake</span>
+          </span>
+          Lo gestionamos por ti
         </span>
       </div>
     </div>
